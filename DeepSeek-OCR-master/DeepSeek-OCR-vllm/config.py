@@ -21,8 +21,9 @@ MODEL_PATH = 'deepseek-ai/DeepSeek-OCR' # change to your model path
 # .jpg, .png, .jpeg: run_dpsk_ocr_image.py; 
 # Omnidocbench images path: run_dpsk_ocr_eval_batch.py
 
-INPUT_PATH = '' 
-OUTPUT_PATH = ''
+# INPUT_PATH = './input/general_ocr_002.png'
+INPUT_PATH = './input/软件设计师-案例历年真题.pdf'
+OUTPUT_PATH = './output/软件设计师-案例历年真题'
 
 PROMPT = '<image>\n<|grounding|>Convert the document to markdown.'
 # PROMPT = '<image>\nFree OCR.'

@@ -3,8 +3,8 @@ import torch
 import os
 
 
-os.environ["CUDA_VISIBLE_DEVICES"] = '0'
-
+os.environ["CUDA_VISIBLE_DEVICES"] = '1'
+os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 
 model_name = 'deepseek-ai/DeepSeek-OCR'
 
@@ -14,11 +14,10 @@ model = AutoModel.from_pretrained(model_name, _attn_implementation='flash_attent
 model = model.eval().cuda().to(torch.bfloat16)
 
 
-
-# prompt = "<image>\nFree OCR. "
-prompt = "<image>\n<|grounding|>Convert the document to markdown. "
-image_file = 'your_image.jpg'
-output_path = 'your/output/dir'
+prompt = "<image>\nFree OCR. "
+# prompt = "<image>\n<|grounding|>Convert the document to markdown. "
+image_file = 'test_images/general_ocr_002.png'
+output_path = 'output/'
 
 
 
